@@ -1,0 +1,42 @@
+<div class="min-h-screen bg-gray-100 p-6">
+  <div class="max-w-4xl mx-auto space-y-6">
+    
+    <!-- Student Info Card -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-800">
+          Welcome, <span class="text-indigo-600">{{ studentName() }}</span>
+        </h1>
+        <p class="text-sm text-gray-500">Credits Earned: <span class="font-bold">{{ earnedCredits() }}</span></p>
+        <p class="text-sm text-gray-500">Status: <span class="font-semibold text-indigo-600">{{ graduationStatus() }}</span></p>
+      </div>
+      <button 
+        (click)="registerForClass()"
+        class="py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-xl shadow transition">
+        + Quick Add (+3 credits)
+      </button>
+    </div>
+
+    <!-- Course Catalog Section -->
+   <div class="space-y-4">
+  <h2 class="text-xl font-bold text-gray-800">Course Catalog</h2>
+
+  @if (coursesResource.isLoading()) {
+    <div class="p-8 text-center text-indigo-600 bg-white rounded-xl border animate-pulse">
+      Fetching courses from the server...
+    </div>
+  } @else if (coursesResource.error()) {
+    <div class="p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl text-sm">
+      Could not load courses. Make sure your .NET API is running on https://localhost:5001.
+    </div>
+  } @else {
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      @for (course of coursesResource.value()!; track course.id) {
+        <tms-course-card [course]="course" (enrollClicked)="handleEnroll($event)" />
+      } @empty {
+        <p class="text-gray-500">No courses are available this term.</p>
+      }
+    </div>
+  }
+</div>
+</div>
